@@ -1,0 +1,191 @@
+/*
+Descricao: JavaScript aplicado a Formulários. Técnicas de manipulação de eventos de envio (onsubmit), captura de dados digitados em tempo real e regras de validação customizadas via programação antes do envio final.
+nome_arquivo: style.css
+nome_exercicio: Aula 15 - JavaScript aplicado a Formulários
+nome_aluno: Lucas Samoel Bento de Farias
+email_aluno: lucas.farias5@aluno.cps.sp.gov.br
+turma: WEBI-ISW028-A
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f8;
+    color: #333;
+    transition: 0.3s;
+}
+
+header {
+    background-color: #294c7a;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header p {
+    margin-top: 10px;
+}
+
+header button {
+    margin-top: 15px;
+}
+
+main {
+    width: 90%;
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #294c7a;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 100px;
+    resize: none;
+}
+
+input[type="checkbox"] {
+    margin-right: 6px;
+}
+
+button {
+    background-color: #294c7a;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #1b3659;
+}
+
+button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+#contador {
+    font-weight: bold;
+}
+
+.erro {
+    color: red;
+}
+
+.sucesso {
+    color: green;
+}
+
+#resultadoJSON {
+    background-color: #eee;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.linha {
+    display: flex;
+    gap: 10px;
+}
+
+.linha input {
+    flex: 1;
+}
+
+.linha button {
+    margin-top: 0;
+    height: 40px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: #dce8f7;
+    color: #294c7a;
+    padding: 8px 12px;
+    border-radius: 20px;
+    margin: 5px;
+}
+
+.badge button {
+    background: none;
+    color: red;
+    padding: 0;
+    margin: 0 0 0 10px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+/* MODO ESCURO */
+
+.dark-theme {
+    background-color: #20242c;
+    color: white;
+}
+
+.dark-theme section {
+    background-color: #303640;
+    color: white;
+}
+
+.dark-theme h2 {
+    color: #8ebcff;
+}
+
+.dark-theme input,
+.dark-theme textarea,
+.dark-theme select {
+    background-color: #444c58;
+    color: white;
+    border-color: #666;
+}
+
+.dark-theme #resultadoJSON {
+    background-color: #444c58;
+    color: white;
+}
+
+.dark-theme footer {
+    color: #ccc;
+}

@@ -1,0 +1,193 @@
+<!--
+Descricao: JavaScript aplicado a Formulários. Técnicas de manipulação de eventos de envio (onsubmit), captura de dados digitados em tempo real e regras de validação customizadas via programação antes do envio final.
+nome_arquivo: index.html
+nome_exercicio: Aula 15 - JavaScript aplicado a Formulários
+nome_aluno: Lucas Samoel Bento de Farias
+email_aluno: lucas.farias5@aluno.cps.sp.gov.br
+turma: WEBI-ISW028-A
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praticando JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Praticando JavaScript</h1>
+        <p>Formulários, eventos e manipulação do DOM</p>
+        <button id="tema">Alterar Tema</button>
+    </header>
+
+    <main>
+
+        <!-- DESAFIO 1 -->
+        <section>
+            <h2>1. Limite de Comentários</h2>
+
+            <label>Digite seu comentário:</label>
+            <textarea id="comentario" maxlength="140"
+                placeholder="Escreva seu comentário..."></textarea>
+
+            <p>Caracteres restantes: <span id="contador">140</span></p>
+
+            <button id="enviarComentario" disabled>Enviar Comentário</button>
+            <p id="resultadoComentario"></p>
+        </section>
+
+        <!-- DESAFIO 2 -->
+        <section>
+            <h2>2. Confirmação de Senha</h2>
+
+            <label>Senha:</label>
+            <input type="password" id="senha" placeholder="Digite sua senha">
+
+            <label>Confirme sua senha:</label>
+            <input type="password" id="confirmarSenha"
+                placeholder="Repita sua senha">
+
+            <p id="mensagemSenha"></p>
+
+            <button id="cadastrar" disabled>Cadastrar</button>
+        </section>
+
+        <!-- DESAFIO 3 -->
+        <section>
+            <h2>3. Formulário de Pedido</h2>
+
+            <label>Produto:</label>
+            <select id="produto">
+                <option value="100">Teclado - R$ 100,00</option>
+                <option value="50">Mouse - R$ 50,00</option>
+                <option value="800">Monitor - R$ 800,00</option>
+            </select>
+
+            <label>Quantidade:</label>
+            <input type="number" id="quantidade" min="1" value="1">
+
+            <h3 id="total">Total: R$ 100,00</h3>
+        </section>
+
+        <!-- DESAFIO 4 -->
+        <section>
+            <h2>4. Cadastro de Produto em JSON</h2>
+
+            <form id="formProduto">
+
+                <label>Nome:</label>
+                <input type="text" id="nomeProduto" required>
+
+                <label>Categoria:</label>
+                <input type="text" id="categoria" required>
+
+                <label>Preço:</label>
+                <input type="number" id="preco" step="0.01" min="0" required>
+
+                <button type="submit">Gerar JSON</button>
+
+            </form>
+
+            <pre id="resultadoJSON"></pre>
+        </section>
+
+        <!-- DESAFIO 5 -->
+        <section>
+            <h2>5. Máscara de Telefone</h2>
+
+            <label>Telefone:</label>
+            <input type="text" id="telefone"
+                placeholder="(XX) XXXXX-XXXX" maxlength="15">
+
+        </section>
+
+        <!-- DESAFIO 6 -->
+        <section>
+            <h2>6. Seleção de Funcionários</h2>
+
+            <label>Departamento:</label>
+            <select id="departamento">
+                <option value="">Selecione</option>
+                <option value="TI">TI</option>
+                <option value="RH">RH</option>
+            </select>
+
+            <label>Funcionário:</label>
+            <select id="funcionario">
+                <option value="">Selecione um departamento primeiro</option>
+            </select>
+
+        </section>
+
+        <!-- DESAFIO 7 -->
+        <section>
+            <h2>7. Lista de Habilidades</h2>
+
+            <label>Digite uma habilidade:</label>
+
+            <div class="linha">
+                <input type="text" id="habilidade"
+                    placeholder="Ex: HTML">
+                <button id="adicionar">+</button>
+            </div>
+
+            <div id="listaHabilidades"></div>
+        </section>
+
+        <!-- DESAFIO 8 -->
+        <section>
+            <h2>8. Verificação de Idade</h2>
+
+            <label>Data de nascimento:</label>
+            <input type="date" id="nascimento">
+
+            <p id="avisoIdade"></p>
+
+            <button id="finalizar" disabled>
+                Finalizar Cadastro
+            </button>
+        </section>
+
+        <!-- DESAFIO 9 -->
+        <section>
+            <h2>9. Selecionar Todos</h2>
+
+            <label>
+                <input type="checkbox" id="selecionarTodos">
+                Selecionar Todos
+            </label>
+
+            <hr>
+
+            <label><input type="checkbox" class="item"> Item 1</label>
+            <label><input type="checkbox" class="item"> Item 2</label>
+            <label><input type="checkbox" class="item"> Item 3</label>
+            <label><input type="checkbox" class="item"> Item 4</label>
+            <label><input type="checkbox" class="item"> Item 5</label>
+
+        </section>
+
+        <!-- DESAFIO 10 -->
+        <section>
+            <h2>10. Configurações de Perfil</h2>
+
+            <label>
+                <input type="checkbox" id="modoEscuro">
+                Ativar modo escuro
+            </label>
+
+            <p>O tema escolhido será salvo automaticamente.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Projeto desenvolvido para praticar JavaScript - 1º Semestre</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
